@@ -11,11 +11,12 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { comparisonSentence } from "@/lib/debt/compare";
 import type { DebtPage, DebtResult, DebtRow, Strategy } from "@/lib/debt/types";
+import { LOCALE } from "@/lib/locale";
 import { formatCents, parseAmountToCents } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 function monthLabel(month: string): string {
-  return new Date(`${month}-15T00:00:00`).toLocaleDateString("en-US", {
+  return new Date(`${month}-15T00:00:00`).toLocaleDateString(LOCALE, {
     month: "long",
     year: "numeric",
   });

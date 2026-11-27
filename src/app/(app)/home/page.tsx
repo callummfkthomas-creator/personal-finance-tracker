@@ -16,12 +16,13 @@ import { SyncButton } from "@/components/finance/simplefin/SyncButton";
 import { SyncNudge } from "@/components/finance/simplefin/SyncNudge";
 import { Card } from "@/components/ui/card";
 import { getDb } from "@/lib/db/client";
+import { LOCALE } from "@/lib/locale";
 import { queueCount } from "@/lib/review/queue";
 import { syncCaption } from "@/lib/simplefin/stale";
 import { groupTransactionsHref } from "@/lib/transactions/links";
 
 const monthLabel = (m: string) =>
-  new Date(`${m}-15T00:00:00`).toLocaleDateString("en-US", { month: "long" });
+  new Date(`${m}-15T00:00:00`).toLocaleDateString(LOCALE, { month: "long" });
 
 export const dynamic = "force-dynamic";
 

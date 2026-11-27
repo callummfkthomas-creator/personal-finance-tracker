@@ -1,4 +1,5 @@
 import type { DateFormat } from "@/lib/dates";
+import { DEFAULT_DATE_FORMAT } from "@/lib/locale";
 import { headerSignature } from "./profiles";
 import type { BankProfile } from "./types";
 
@@ -27,5 +28,5 @@ export function detectDateFormat(samples: string[]): {
   }
   if (firstOver12 && !secondOver12) return { format: "DMY", ambiguous: false };
   if (secondOver12 && !firstOver12) return { format: "MDY", ambiguous: false };
-  return { format: "MDY", ambiguous: true };
+  return { format: DEFAULT_DATE_FORMAT, ambiguous: true };
 }

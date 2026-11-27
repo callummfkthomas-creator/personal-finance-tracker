@@ -1,5 +1,6 @@
 import Papa from "papaparse";
 import type { DateFormat } from "@/lib/dates";
+import { DEFAULT_DATE_FORMAT } from "@/lib/locale";
 import { parseCsv } from "./csv";
 import { detectDateFormat, detectProfile } from "./detect";
 import { normalizeRow } from "./normalizeRow";
@@ -95,7 +96,7 @@ export function buildPreview(
       debitCol: null,
       creditCol: null,
       balanceCol: null,
-      dateFormat: "MDY",
+      dateFormat: DEFAULT_DATE_FORMAT,
       signConvention: "outflow_negative",
       skipRows: 0,
       builtin: false,
@@ -114,7 +115,7 @@ export function buildPreview(
       headers,
       profile: null,
       detectedProfile: false,
-      dateFormat: { format: "MDY", ambiguous: true },
+      dateFormat: { format: DEFAULT_DATE_FORMAT, ambiguous: true },
       rows: [],
       errors: [],
       sampleRaw: raw.slice(0, 20),
@@ -123,12 +124,12 @@ export function buildPreview(
     };
   }
 
-  const dateFormat =
-    profile.builtin && !override?.dateFormat
-      ? { format: profile.dateFormat, ambiguous: false }
-      : override?.dateFormat
-        ? { format: override.dateFormat, ambiguous: false }
-        : detectDateFormat(raw.map((r) => r[profile.dateCol] ?? ""));
+  // A recognised bank's date order is known, even when other settings were
+  // overridden; only an unrecognised file falls back to guessing.
+  const known = override?.dateFormat ?? detected?.dateFormat;
+  const dateFormat = known
+    ? { format: known, ambiguous: false }
+    : detectDateFormat(raw.map((r) => r[profile.dateCol] ?? ""));
   const effective = { ...profile, dateFormat: dateFormat.format };
 
   const rows: ParsedRow[] = [];

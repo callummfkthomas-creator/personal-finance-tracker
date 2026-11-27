@@ -4,6 +4,7 @@ import type { ProfileOverride } from "@/actions/imports";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { RawRow } from "@/lib/import/types";
+import { DEFAULT_DATE_FORMAT } from "@/lib/locale";
 
 type Props = {
   headers: string[];
@@ -50,7 +51,7 @@ export function MappingWizard({ headers, sample, initial, onApply }: Props) {
       descCol: headers[1] ?? headers[0],
       amountCol: headers[2] ?? null,
       signConvention: "outflow_negative",
-      dateFormat: "MDY",
+      dateFormat: DEFAULT_DATE_FORMAT,
       skipRows: 0,
     },
   );

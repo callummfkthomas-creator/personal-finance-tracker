@@ -9,12 +9,13 @@ import { RerunButton } from "@/components/finance/RerunButton";
 import { ConnectionsCard } from "@/components/finance/simplefin/ConnectionsCard";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { LOCALE } from "@/lib/locale";
 import { relativeSince } from "@/lib/simplefin/relative";
 
 export const dynamic = "force-dynamic";
 
 const stampDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", {
+  new Date(iso).toLocaleDateString(LOCALE, {
     month: "short",
     day: "numeric",
     year: "numeric",

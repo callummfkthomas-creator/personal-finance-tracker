@@ -1,6 +1,8 @@
-const fmt = new Intl.NumberFormat("en-US", {
+import { CURRENCY, LOCALE } from "@/lib/locale";
+
+const fmt = new Intl.NumberFormat(LOCALE, {
   style: "currency",
-  currency: "USD",
+  currency: CURRENCY,
 });
 
 export function parseAmountToCents(raw: string): number | null {
