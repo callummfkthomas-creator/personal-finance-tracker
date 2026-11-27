@@ -14,8 +14,8 @@ Windows PC.
   a warning with a **Switch** button if a file turns out to be month first.
 - **A recognised bank keeps its own date order** even if you change another
   import setting, such as the number of junk rows to skip.
-- **ubank** is recognised as a built-in bank once its export format has been
-  added (see "Importing from ubank" below).
+- **ubank statements import with no questions.** The tracker recognises
+  ubank's CSV columns and reads dates written like "01 Oct 2026".
 
 The budget, bills, goals, net worth, debt and forecast features are unchanged.
 
@@ -89,9 +89,12 @@ In the ubank app, open your Spend, Bills or Save account, tap the settings icon
 at the top right, choose **Statements**, pick one and download it as **CSV**.
 Get the file onto your PC and drop it on the tracker's **Import** page.
 
-If the tracker doesn't recognise the file yet, the mapping wizard opens: choose
-the date, description and amount columns and check the preview. The tracker
-saves that as a profile, so the next ubank file imports without questions.
+The tracker recognises the file from its columns (Date, Description, Debit,
+Credit, Balance), so it imports without questions. Import the CSV exactly as
+ubank gave it: opening and re-saving it in Excel or Google Sheets can change
+the columns or dates. If the tracker ever doesn't recognise a file, the mapping
+wizard opens instead: pick the date, description, debit and credit columns,
+check the preview, and it will remember that layout next time.
 
 ## Reaching it from your phone or your partner's
 

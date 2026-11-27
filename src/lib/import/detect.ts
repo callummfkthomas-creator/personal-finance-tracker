@@ -1,4 +1,4 @@
-import type { DateFormat } from "@/lib/dates";
+import { type DateFormat, hasNamedMonth } from "@/lib/dates";
 import { DEFAULT_DATE_FORMAT } from "@/lib/locale";
 import { headerSignature } from "./profiles";
 import type { BankProfile } from "./types";
@@ -21,6 +21,8 @@ export function detectDateFormat(samples: string[]): {
     const s = raw.trim();
     if (/^\d{4}-\d{2}-\d{2}/.test(s) || /^\d{8}$/.test(s))
       return { format: "YMD", ambiguous: false };
+    // A written month ("01 Oct 2026") can only be read one way.
+    if (hasNamedMonth(s)) return { format: "DMY", ambiguous: false };
     const m = /^(\d{1,2})[/\-.](\d{1,2})[/\-.]\d{2,4}$/.exec(s);
     if (!m) continue;
     if (+m[1] > 12) firstOver12 = true;

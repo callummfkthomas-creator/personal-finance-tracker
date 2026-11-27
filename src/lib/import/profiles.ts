@@ -118,6 +118,15 @@ export const BUILTIN_PROFILES: BankProfile[] = [
       signConvention: "debit_credit_cols",
     },
   ),
+  P("ubank", ["Date", "Description", "Debit", "Credit", "Balance"], {
+    dateCol: "Date",
+    descCol: "Description",
+    debitCol: "Debit",
+    creditCol: "Credit",
+    balanceCol: "Balance",
+    signConvention: "debit_credit_cols",
+    dateFormat: "DMY",
+  }),
   P("Wells Fargo (headerless)", ["col1", "col2", "col3", "col4", "col5"], {
     dateCol: "col1",
     descCol: "col5",

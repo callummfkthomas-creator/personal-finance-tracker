@@ -16,11 +16,49 @@ export function isIsoDate(s: string): boolean {
   return !!m && valid(+m[1], +m[2], +m[3]);
 }
 
+const MONTHS: Record<string, number> = {
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
+};
+
+/**
+ * "01 Oct 2026", "1-Oct-26", "1 October 2026" (as ubank and several other
+ * Australian banks write them). The month name settles the order, so the
+ * profile's numeric date format does not apply.
+ */
+function parseNamedMonth(s: string): string | null {
+  const m = /^(\d{1,2})[\s\-.]+([A-Za-z]{3,9})\.?[\s\-.,]+(\d{2}|\d{4})$/.exec(
+    s,
+  );
+  if (!m) return null;
+  const mo = MONTHS[m[2].slice(0, 3).toLowerCase()];
+  if (!mo) return null;
+  let y = +m[3];
+  const d = +m[1];
+  if (y < 100) y += 2000;
+  return valid(y, mo, d) ? `${y}-${pad(mo)}-${pad(d)}` : null;
+}
+
+export function hasNamedMonth(raw: string): boolean {
+  return parseNamedMonth(raw.trim()) !== null;
+}
+
 export function parseDateWithFormat(
   raw: string,
   format: DateFormat,
 ): string | null {
   const s = raw.trim();
+  if (/[A-Za-z]/.test(s)) return parseNamedMonth(s);
   let parts: number[];
   if (/^\d{8}$/.test(s)) {
     parts =
