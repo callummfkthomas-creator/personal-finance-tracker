@@ -34,10 +34,11 @@ You only do this once.
    version 24 rather than whatever is newest, because 24 is what this app is
    tested on. Accept the defaults.
 3. **Open a terminal.** Press Start, type `PowerShell`, and open it.
-4. **Download your fork** (swap in your GitHub username):
+4. **Download your fork** (swap in your GitHub username). This puts it in
+   your user folder rather than Documents, which OneDrive may sync:
 
    ```
-   cd $HOME\Documents
+   cd $HOME
    git clone https://github.com/YOUR-USERNAME/personal-finance-tracker.git
    cd personal-finance-tracker
    ```
@@ -45,15 +46,15 @@ You only do this once.
 5. **Install the app's parts:**
 
    ```
-   npm install
+   npm.cmd install --ignore-scripts
    ```
 
-   If this stops with an error mentioning `better-sqlite3` or `node-gyp`,
-   install the "Desktop development with C++" workload from Visual Studio Build
-   Tools (<https://visualstudio.microsoft.com/visual-cpp-build-tools/>), then
-   run `npm install` again.
+   Use `npm.cmd` rather than `npm`, because PowerShell can block plain `npm`.
+   `--ignore-scripts` stops npm trying to compile the database engine from
+   source (which needs Python and Visual Studio); a ready-made Windows copy
+   already comes with it.
 
-6. **Optional: try it with fake data first.** `npm run seed` fills the app
+6. **Optional: try it with fake data first.** `npm.cmd run seed` fills the app
    with three months of made-up transactions so you can click around. It
    **wipes the database**, so only do this before importing anything real.
    Delete `data\finance.db` afterwards to start fresh.
@@ -63,14 +64,15 @@ You only do this once.
 In PowerShell, from the `personal-finance-tracker` folder:
 
 ```
-npm run app
+cd $HOME\personal-finance-tracker
+npm.cmd run app
 ```
 
 The first run builds the app, which takes a minute or two. It then opens in its
 own window (Edge or Chrome). Leave the PowerShell window open while you use the
 app, because closing it stops the app.
 
-Your data lives in `data\finance.db`. `npm run backup` snapshots it into
+Your data lives in `data\finance.db`. `npm.cmd run backup` snapshots it into
 `data\backups\`, and every import also takes a backup first.
 
 ## Getting updates
@@ -78,9 +80,10 @@ Your data lives in `data\finance.db`. `npm run backup` snapshots it into
 When there are new changes on your fork:
 
 ```
+cd $HOME\personal-finance-tracker
 git pull
-npm install
-npm run app
+npm.cmd install --ignore-scripts
+npm.cmd run app
 ```
 
 ## Importing from ubank
