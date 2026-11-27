@@ -1,5 +1,9 @@
 # Personal Finance Tracker
 
+> **Australian fork.** Money is in AUD, dates are day first, and ubank
+> statements import directly. Windows setup and what changed:
+> [`docs/AUSTRALIA.md`](docs/AUSTRALIA.md).
+
 A local, single-user finance tracker. Drop a bank statement in, and it figures
 out which bank it came from, normalizes the dates and signs, skips rows you
 already imported, links transfers between your own accounts, and shows

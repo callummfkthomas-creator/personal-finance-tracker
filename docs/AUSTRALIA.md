@@ -1,0 +1,100 @@
+# Running it in Australia, on Windows
+
+This fork of the tracker is set up for Australian banks and dollars. This page
+covers what's different from the original and how to get it running on a
+Windows PC.
+
+## What's different in this fork
+
+- **Money shows in Australian dollars** and dates are worded the Australian
+  way ("Friday 27 November"). Both come from `src/lib/locale.ts`, so the whole
+  app can be switched by editing two lines there.
+- **Statement dates are read day first.** When a file's dates could go either
+  way (03/04/2026), they are read as 3 April. The import preview still shows
+  a warning with a **Switch** button if a file turns out to be month first.
+- **A recognised bank keeps its own date order** even if you change another
+  import setting, such as the number of junk rows to skip.
+- **ubank** is recognised as a built-in bank once its export format has been
+  added (see "Importing from ubank" below).
+
+The budget, bills, goals, net worth, debt and forecast features are unchanged.
+
+## Bank sync isn't available here
+
+The original's automatic bank sync uses SimpleFIN, which only connects to US
+and Canadian banks. Skip **Settings → Connections**; import statements instead.
+
+## Setting it up on Windows
+
+You only do this once.
+
+1. **Install Git for Windows** from <https://git-scm.com/download/win>,
+   accepting the defaults.
+2. **Install Node.js version 24** from <https://nodejs.org/en/download>. Pick
+   version 24 rather than whatever is newest, because 24 is what this app is
+   tested on. Accept the defaults.
+3. **Open a terminal.** Press Start, type `PowerShell`, and open it.
+4. **Download your fork** (swap in your GitHub username):
+
+   ```
+   cd $HOME\Documents
+   git clone https://github.com/YOUR-USERNAME/personal-finance-tracker.git
+   cd personal-finance-tracker
+   ```
+
+5. **Install the app's parts:**
+
+   ```
+   npm install
+   ```
+
+   If this stops with an error mentioning `better-sqlite3` or `node-gyp`,
+   install the "Desktop development with C++" workload from Visual Studio Build
+   Tools (<https://visualstudio.microsoft.com/visual-cpp-build-tools/>), then
+   run `npm install` again.
+
+6. **Optional: try it with fake data first.** `npm run seed` fills the app
+   with three months of made-up transactions so you can click around. It
+   **wipes the database**, so only do this before importing anything real.
+   Delete `data\finance.db` afterwards to start fresh.
+
+## Running it day to day
+
+In PowerShell, from the `personal-finance-tracker` folder:
+
+```
+npm run app
+```
+
+The first run builds the app, which takes a minute or two. It then opens in its
+own window (Edge or Chrome). Leave the PowerShell window open while you use the
+app, because closing it stops the app.
+
+Your data lives in `data\finance.db`. `npm run backup` snapshots it into
+`data\backups\`, and every import also takes a backup first.
+
+## Getting updates
+
+When there are new changes on your fork:
+
+```
+git pull
+npm install
+npm run app
+```
+
+## Importing from ubank
+
+In the ubank app, open your Spend, Bills or Save account, tap the settings icon
+at the top right, choose **Statements**, pick one and download it as **CSV**.
+Get the file onto your PC and drop it on the tracker's **Import** page.
+
+If the tracker doesn't recognise the file yet, the mapping wizard opens: choose
+the date, description and amount columns and check the preview. The tracker
+saves that as a profile, so the next ubank file imports without questions.
+
+## Reaching it from your phone or your partner's
+
+`docs/HOUSEHOLD.md` explains how to put the app behind Cloudflare Access so
+only the Google accounts you list can open it. The app has no login of its own,
+so **never open port 3000 to the internet directly**.
